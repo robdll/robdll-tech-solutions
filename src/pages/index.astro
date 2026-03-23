@@ -103,6 +103,23 @@
 
       .nav-links a:hover { color: var(--text); }
 
+      .nav-controls {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .lang-selector {
+        height: 36px;
+        padding: 0 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border2);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+        font-size: 13px;
+        font-family: var(--font-body);
+      }
+
       .nav-cta {
         padding: 9px 20px;
         background: var(--accent);
@@ -315,6 +332,9 @@
 
       @media (max-width: 768px) {
         .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+        nav { padding: 0 1rem; }
+        .nav-links { gap: 1rem; }
+        .lang-selector { width: 78px; }
       }
 
       .services-grid {
@@ -805,12 +825,21 @@
   <body>
     <nav>
       <a href="#" class="nav-logo">Robdll<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#usecases">Work</a></li>
-        <li><a href="#process">Process</a></li>
-        <li><a href="#cta" class="nav-cta">Get in Touch</a></li>
-      </ul>
+      <div class="nav-controls">
+        <ul class="nav-links">
+          <li><a href="#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="#usecases" data-i18n="nav.work">Work</a></li>
+          <li><a href="#process" data-i18n="nav.process">Process</a></li>
+        </ul>
+        <label for="lang-selector" class="sr-only" data-i18n="nav.languageLabel" style="position:absolute;left:-9999px;">Language</label>
+        <select id="lang-selector" class="lang-selector" aria-label="Language selector">
+          <option value="en">EN</option>
+          <option value="pt">PT</option>
+          <option value="it">IT</option>
+          <option value="es">ES</option>
+        </select>
+        <a href="#cta" class="nav-cta" data-i18n="nav.cta">Get in Touch</a>
+      </div>
     </nav>
 
     <section id="hero">
@@ -818,15 +847,15 @@
       <div class="hero-glow"></div>
       <div class="container">
         <div class="hero-inner">
-          <h1 class="fade-up delay-1">We Build the Software<br />Your Business <span class="accent-word">Actually Needs.</span></h1>
-          <p class="hero-sub fade-up delay-2">From real-time dashboards to AI-powered tools and Web3 interfaces — Robdll Tech Solutions engineers scalable, production-ready systems that grow with your ambition.</p>
+          <h1 class="fade-up delay-1" data-i18n-html="hero.title">We Build the Software<br />Your Business <span class="accent-word">Actually Needs.</span></h1>
+          <p class="hero-sub fade-up delay-2" data-i18n="hero.subtitle">From real-time dashboards to AI-powered tools and Web3 interfaces — Robdll Tech Solutions engineers scalable, production-ready systems that grow with your ambition.</p>
           <div class="hero-actions fade-up delay-3">
             <a href="#cta" class="btn-primary">
-              Start a Project
+              <span data-i18n="hero.primaryCta">Start a Project</span>
               <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
             </a>
             <a href="#usecases" class="btn-secondary">
-              See Our Work
+              <span data-i18n="hero.secondaryCta">See Our Work</span>
               <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>
             </a>
           </div>
@@ -836,7 +865,7 @@
 
     <section id="trust">
       <div class="container">
-        <p class="trust-label">Trusted by teams at</p>
+        <p class="trust-label" data-i18n="trust.label">Trusted by teams at</p>
         <div class="trust-logos">
           <span class="trust-logo">Tether</span>
           <span class="trust-logo">Bitfinex</span>
@@ -853,53 +882,53 @@
       <div class="container">
         <div class="services-header">
           <div>
-            <p class="section-label">What We Build</p>
-            <h2>Full-Stack Engineering,<br />End to End.</h2>
+            <p class="section-label" data-i18n="services.label">What We Build</p>
+            <h2 data-i18n-html="services.title">Full-Stack Engineering,<br />End to End.</h2>
           </div>
-          <p class="section-intro">We don't hand you code and walk away. We design systems — architectures that perform under pressure, interfaces people actually enjoy using, and backends that don't break at scale.</p>
+          <p class="section-intro" data-i18n="services.intro">We don't hand you code and walk away. We design systems — architectures that perform under pressure, interfaces people actually enjoy using, and backends that don't break at scale.</p>
         </div>
         <div class="services-grid">
           <div class="service-card">
             <div class="service-icon">
               <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
             </div>
-            <h3>Web Application Development</h3>
-            <p>Modern, performant web apps built with Next.js, React, and Node.js. From MVP to enterprise-grade — we architect for scale from day one.</p>
+            <h3 data-i18n="services.cards.web.title">Web Application Development</h3>
+            <p data-i18n="services.cards.web.text">Modern, performant web apps built with Next.js, React, and Node.js. From MVP to enterprise-grade — we architect for scale from day one.</p>
           </div>
           <div class="service-card">
             <div class="service-icon">
               <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
             </div>
-            <h3>Real-Time Systems & Dashboards</h3>
-            <p>WebSocket-powered dashboards that show live data without page refreshes. Built for trading platforms, analytics suites, and operational monitoring.</p>
+            <h3 data-i18n="services.cards.realtime.title">Real-Time Systems & Dashboards</h3>
+            <p data-i18n="services.cards.realtime.text">WebSocket-powered dashboards that show live data without page refreshes. Built for trading platforms, analytics suites, and operational monitoring.</p>
           </div>
           <div class="service-card">
             <div class="service-icon">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"></path></svg>
             </div>
-            <h3>AI-Powered Features</h3>
-            <p>Integrate machine learning directly into your product — sentiment analysis, image classification, intelligent automation, and OpenClaw Agents for custom AI workflows.</p>
+            <h3 data-i18n="services.cards.ai.title">AI-Powered Features</h3>
+            <p data-i18n="services.cards.ai.text">Integrate machine learning directly into your product — sentiment analysis, image classification, intelligent automation, and OpenClaw Agents for custom AI workflows.</p>
           </div>
           <div class="service-card">
             <div class="service-icon">
               <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
             </div>
-            <h3>Blockchain & Web3 Interfaces</h3>
-            <p>Explorers, wallet integrations, DEX data pipelines, and DeFi front-ends. We've built for industry leaders and know the stack inside out.</p>
+            <h3 data-i18n="services.cards.web3.title">Blockchain & Web3 Interfaces</h3>
+            <p data-i18n="services.cards.web3.text">Explorers, wallet integrations, DEX data pipelines, and DeFi front-ends. We've built for industry leaders and know the stack inside out.</p>
           </div>
           <div class="service-card">
             <div class="service-icon">
               <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
             </div>
-            <h3>IT Modernization & Consultancy</h3>
-            <p>Legacy systems slowing you down? We audit, redesign, and migrate — reducing costs, improving automation, and positioning your infrastructure for the future.</p>
+            <h3 data-i18n="services.cards.modernization.title">IT Modernization & Consultancy</h3>
+            <p data-i18n="services.cards.modernization.text">Legacy systems slowing you down? We audit, redesign, and migrate — reducing costs, improving automation, and positioning your infrastructure for the future.</p>
           </div>
           <div class="service-card">
             <div class="service-icon">
               <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
             </div>
-            <h3>Data-Intensive Applications</h3>
-            <p>Complex backends, multiple data sources, high-volume pipelines — we make sense of the chaos and deliver interfaces that surface the right information at the right time.</p>
+            <h3 data-i18n="services.cards.data.title">Data-Intensive Applications</h3>
+            <p data-i18n="services.cards.data.text">Complex backends, multiple data sources, high-volume pipelines — we make sense of the chaos and deliver interfaces that surface the right information at the right time.</p>
           </div>
         </div>
       </div>
@@ -910,35 +939,35 @@
     <section id="usecases">
       <div class="container">
         <div class="uc-header">
-          <p class="section-label">Real-World Impact</p>
-          <h2>Built for the Problems<br />That Actually Matter.</h2>
-          <p class="section-intro">We've shipped across fintech, agritech, AI, and e-commerce. Here's what that looks like in practice.</p>
+          <p class="section-label" data-i18n="usecases.label">Real-World Impact</p>
+          <h2 data-i18n-html="usecases.title">Built for the Problems<br />That Actually Matter.</h2>
+          <p class="section-intro" data-i18n="usecases.intro">We've shipped across fintech, agritech, AI, and e-commerce. Here's what that looks like in practice.</p>
         </div>
         <div class="uc-grid">
           <div class="uc-card">
             <span class="uc-client">Tether · Bitfinex</span>
-            <h3>Trading & Finance Infrastructure</h3>
-            <p>We engineered real-time data interfaces for two of the largest names in crypto finance. Zero-latency, always-on systems handling billions in daily transaction volume — built to stay up when it matters most.</p>
+            <h3 data-i18n="usecases.cards.finance.title">Trading & Finance Infrastructure</h3>
+            <p data-i18n="usecases.cards.finance.text">We engineered real-time data interfaces for two of the largest names in crypto finance. Zero-latency, always-on systems handling billions in daily transaction volume — built to stay up when it matters most.</p>
           </div>
           <div class="uc-card">
             <span class="uc-client">Elaisian</span>
-            <h3>AgriTech & IoT Monitoring</h3>
-            <p>A smart monitoring platform for precision agriculture connecting IoT sensor networks to actionable field insights. Data-intensive, multi-backend architecture serving farmers across three continents.</p>
+            <h3 data-i18n="usecases.cards.agri.title">AgriTech & IoT Monitoring</h3>
+            <p data-i18n="usecases.cards.agri.text">A smart monitoring platform for precision agriculture connecting IoT sensor networks to actionable field insights. Data-intensive, multi-backend architecture serving farmers across three continents.</p>
           </div>
           <div class="uc-card">
             <span class="uc-client">Pollo.ai</span>
-            <h3>AI Feature Integration at Scale</h3>
-            <p>Backend services and clean interfaces that make complex ML models feel effortless to end users. Production-grade AI pipelines with the performance and reliability that consumer products demand.</p>
+            <h3 data-i18n="usecases.cards.ai.title">AI Feature Integration at Scale</h3>
+            <p data-i18n="usecases.cards.ai.text">Backend services and clean interfaces that make complex ML models feel effortless to end users. Production-grade AI pipelines with the performance and reliability that consumer products demand.</p>
           </div>
           <div class="uc-card">
             <span class="uc-client">ActiveProspect</span>
-            <h3>Lead Gen & MarTech Pipelines</h3>
-            <p>Robust, high-throughput data systems that handle millions of lead events without breaking a sweat. Scalable pipelines designed from day one for the volume that growth brings.</p>
+            <h3 data-i18n="usecases.cards.martech.title">Lead Gen & MarTech Pipelines</h3>
+            <p data-i18n="usecases.cards.martech.text">Robust, high-throughput data systems that handle millions of lead events without breaking a sweat. Scalable pipelines designed from day one for the volume that growth brings.</p>
           </div>
           <div class="uc-card uc-card-wide">
             <span class="uc-client">Docler · Phillyfood.it</span>
-            <h3>Digital Commerce & Consumer Platforms</h3>
-            <p>From engaging storefronts to full-stack order management — we build consumer-facing platforms that convert, retain, and scale. Clean UX, solid backends, and the performance that e-commerce demands in a competitive market.</p>
+            <h3 data-i18n="usecases.cards.commerce.title">Digital Commerce & Consumer Platforms</h3>
+            <p data-i18n="usecases.cards.commerce.text">From engaging storefronts to full-stack order management — we build consumer-facing platforms that convert, retain, and scale. Clean UX, solid backends, and the performance that e-commerce demands in a competitive market.</p>
           </div>
         </div>
       </div>
@@ -948,9 +977,9 @@
       <div class="container">
         <div class="process-layout">
           <div>
-            <p class="section-label">Our Process</p>
-            <h2>From First Call<br />to Live Product.</h2>
-            <p class="section-intro" style="margin-top: 1rem;">A process built on clarity. No black boxes, no status-update theater — just visible progress and honest communication at every step.</p>
+            <p class="section-label" data-i18n="process.label">Our Process</p>
+            <h2 data-i18n-html="process.title">From First Call<br />to Live Product.</h2>
+            <p class="section-intro" style="margin-top: 1rem;" data-i18n="process.intro">A process built on clarity. No black boxes, no status-update theater — just visible progress and honest communication at every step.</p>
           </div>
           <div class="process-steps">
             <div class="process-step">
@@ -959,8 +988,8 @@
                 <div class="step-line"></div>
               </div>
               <div class="step-content">
-                <h3>Discovery & Scoping</h3>
-                <p>We start by understanding your business, not just your requirements. One focused session to define what matters, what doesn't, and what success actually looks like. No bloated discovery phases.</p>
+                <h3 data-i18n="process.steps.discovery.title">Discovery & Scoping</h3>
+                <p data-i18n="process.steps.discovery.text">We start by understanding your business, not just your requirements. One focused session to define what matters, what doesn't, and what success actually looks like. No bloated discovery phases.</p>
               </div>
             </div>
             <div class="process-step">
@@ -969,8 +998,8 @@
                 <div class="step-line"></div>
               </div>
               <div class="step-content">
-                <h3>Architecture & Design</h3>
-                <p>Before a single line of code, we design the system. Data flows, component structure, API contracts — everything mapped so there are no surprises later. This is where most problems get solved cheaply.</p>
+                <h3 data-i18n="process.steps.architecture.title">Architecture & Design</h3>
+                <p data-i18n="process.steps.architecture.text">Before a single line of code, we design the system. Data flows, component structure, API contracts — everything mapped so there are no surprises later. This is where most problems get solved cheaply.</p>
               </div>
             </div>
             <div class="process-step">
@@ -979,8 +1008,8 @@
                 <div class="step-line"></div>
               </div>
               <div class="step-content">
-                <h3>Build, Fast</h3>
-                <p>Iterative development with visible progress. You see working software every week, not just status updates. Feedback loops are short by design — because late feedback is expensive feedback.</p>
+                <h3 data-i18n="process.steps.build.title">Build, Fast</h3>
+                <p data-i18n="process.steps.build.text">Iterative development with visible progress. You see working software every week, not just status updates. Feedback loops are short by design — because late feedback is expensive feedback.</p>
               </div>
             </div>
             <div class="process-step">
@@ -989,8 +1018,8 @@
                 <div class="step-line"></div>
               </div>
               <div class="step-content">
-                <h3>Launch & Handoff</h3>
-                <p>Production deployment, documentation, and a clean handoff. We don't disappear after go-live — we're available for support, iterations, and the next phase when you're ready to grow.</p>
+                <h3 data-i18n="process.steps.launch.title">Launch & Handoff</h3>
+                <p data-i18n="process.steps.launch.text">Production deployment, documentation, and a clean handoff. We don't disappear after go-live — we're available for support, iterations, and the next phase when you're ready to grow.</p>
               </div>
             </div>
           </div>
@@ -1000,7 +1029,7 @@
 
     <section id="stack">
       <div class="container">
-        <p class="stack-label">Technologies We Work With</p>
+        <p class="stack-label" data-i18n="stack.label">Technologies We Work With</p>
         <div class="stack-pills">
           <span class="stack-pill">Next.js</span>
           <span class="stack-pill">React</span>
@@ -1025,16 +1054,16 @@
       <div class="container">
         <div class="cred-layout">
           <div>
-            <p class="section-label">Why Teams Choose Us</p>
-            <h2>The Difference Between Code and a System.</h2>
+            <p class="section-label" data-i18n="credibility.label">Why Teams Choose Us</p>
+            <h2 data-i18n="credibility.title">The Difference Between Code and a System.</h2>
             <div class="cred-points">
               <div class="cred-point">
                 <div class="cred-check">
                   <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </div>
                 <div class="cred-point-text">
-                  <h4>Performance by Default</h4>
-                  <p>We treat performance as a feature. Every project is profiled, optimized, and production-tested before it reaches your users.</p>
+                  <h4 data-i18n="credibility.points.performance.title">Performance by Default</h4>
+                  <p data-i18n="credibility.points.performance.text">We treat performance as a feature. Every project is profiled, optimized, and production-tested before it reaches your users.</p>
                 </div>
               </div>
               <div class="cred-point">
@@ -1042,8 +1071,8 @@
                   <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </div>
                 <div class="cred-point-text">
-                  <h4>Scalability From Day One</h4>
-                  <p>No "we'll fix it when it breaks." We design for 10x your current load from the start — because growth shouldn't require a rebuild.</p>
+                  <h4 data-i18n="credibility.points.scalability.title">Scalability From Day One</h4>
+                  <p data-i18n="credibility.points.scalability.text">No "we'll fix it when it breaks." We design for 10x your current load from the start — because growth shouldn't require a rebuild.</p>
                 </div>
               </div>
               <div class="cred-point">
@@ -1051,8 +1080,8 @@
                   <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </div>
                 <div class="cred-point-text">
-                  <h4>Cross-Industry Pattern Recognition</h4>
-                  <p>We've shipped across fintech, agritech, AI, and e-commerce. That breadth means we bring hard-won experience to every engagement.</p>
+                  <h4 data-i18n="credibility.points.patterns.title">Cross-Industry Pattern Recognition</h4>
+                  <p data-i18n="credibility.points.patterns.text">We've shipped across fintech, agritech, AI, and e-commerce. That breadth means we bring hard-won experience to every engagement.</p>
                 </div>
               </div>
               <div class="cred-point">
@@ -1060,8 +1089,8 @@
                   <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </div>
                 <div class="cred-point-text">
-                  <h4>Direct Communication, No Middlemen</h4>
-                  <p>You talk to the engineers building your product. No ticket systems, no account managers. Fast decisions, clear ownership.</p>
+                  <h4 data-i18n="credibility.points.communication.title">Direct Communication, No Middlemen</h4>
+                  <p data-i18n="credibility.points.communication.text">You talk to the engineers building your product. No ticket systems, no account managers. Fast decisions, clear ownership.</p>
                 </div>
               </div>
             </div>
@@ -1070,19 +1099,19 @@
           <div class="stats-grid">
             <div class="stat-cell">
               <div class="stat-number">8<span>+</span></div>
-              <div class="stat-label">Years building<br />production systems</div>
+              <div class="stat-label" data-i18n-html="stats.years">Years building<br />production systems</div>
             </div>
             <div class="stat-cell">
               <div class="stat-number">20<span>+</span></div>
-              <div class="stat-label">Projects shipped<br />across 3 continents</div>
+              <div class="stat-label" data-i18n-html="stats.projects">Projects shipped<br />across 3 continents</div>
             </div>
             <div class="stat-cell">
               <div class="stat-number">5</div>
-              <div class="stat-label">Verticals: Fintech,<br />AI, AgriTech, Web3 & more</div>
+              <div class="stat-label" data-i18n-html="stats.verticals">Verticals: Fintech,<br />AI, AgriTech, Web3 & more</div>
             </div>
             <div class="stat-cell">
               <div class="stat-number">100<span>%</span></div>
-              <div class="stat-label">Remote-native.<br />Globally available.</div>
+              <div class="stat-label" data-i18n-html="stats.remote">Remote-native.<br />Globally available.</div>
             </div>
           </div>
         </div>
@@ -1092,14 +1121,14 @@
     <section id="cta">
       <div class="cta-glow"></div>
       <div class="container">
-        <p class="section-label">Let's Work Together</p>
-        <h2>Ready to Build<br />Something That Lasts?</h2>
-        <p class="section-intro">Whether you need an MVP in 6 weeks, a dashboard that handles 100k events per second, or a team to modernize your infrastructure — let's talk.</p>
+        <p class="section-label" data-i18n="cta.label">Let's Work Together</p>
+        <h2 data-i18n-html="cta.title">Ready to Build<br />Something That Lasts?</h2>
+        <p class="section-intro" data-i18n="cta.intro">Whether you need an MVP in 6 weeks, a dashboard that handles 100k events per second, or a team to modernize your infrastructure — let's talk.</p>
         <a href="mailto:hello@robdll.com" class="btn-primary">
-          Get in Touch
+          <span data-i18n="cta.button">Get in Touch</span>
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
         </a>
-        <p class="cta-note">No commitment. Just a conversation about what you're building.</p>
+        <p class="cta-note" data-i18n="cta.note">No commitment. Just a conversation about what you're building.</p>
       </div>
     </section>
 
@@ -1108,17 +1137,377 @@
         <div class="footer-inner">
           <span class="footer-logo">Robdll<span>.</span></span>
           <ul class="footer-links">
-            <li><a href="#services">Services</a></li>
-            <li><a href="#usecases">Work</a></li>
-            <li><a href="#process">Process</a></li>
-            <li><a href="#cta">Contact</a></li>
+            <li><a href="#services" data-i18n="footer.services">Services</a></li>
+            <li><a href="#usecases" data-i18n="footer.work">Work</a></li>
+            <li><a href="#process" data-i18n="footer.process">Process</a></li>
+            <li><a href="#cta" data-i18n="footer.contact">Contact</a></li>
           </ul>
-          <span class="footer-copy">© 2025 Robdll Tech Solutions. All rights reserved.</span>
+          <span class="footer-copy" data-i18n="footer.copy">© 2025 Robdll Tech Solutions. All rights reserved.</span>
         </div>
       </div>
     </footer>
 
     <script>
+      type Locale = "en" | "pt" | "it" | "es";
+
+      const translations: Record<Locale, Record<string, string>> = {
+        en: {
+          "meta.title": "Robdll Tech Solutions — We Build the Software Your Business Actually Needs",
+          "nav.services": "Services",
+          "nav.work": "Work",
+          "nav.process": "Process",
+          "nav.cta": "Get in Touch",
+          "nav.languageLabel": "Language",
+          "hero.title": "We Build the Software<br />Your Business <span class='accent-word'>Actually Needs.</span>",
+          "hero.subtitle": "From real-time dashboards to AI-powered tools and Web3 interfaces — Robdll Tech Solutions engineers scalable, production-ready systems that grow with your ambition.",
+          "hero.primaryCta": "Start a Project",
+          "hero.secondaryCta": "See Our Work",
+          "trust.label": "Trusted by teams at",
+          "services.label": "What We Build",
+          "services.title": "Full-Stack Engineering,<br />End to End.",
+          "services.intro": "We don't hand you code and walk away. We design systems — architectures that perform under pressure, interfaces people actually enjoy using, and backends that don't break at scale.",
+          "services.cards.web.title": "Web Application Development",
+          "services.cards.web.text": "Modern, performant web apps built with Next.js, React, and Node.js. From MVP to enterprise-grade — we architect for scale from day one.",
+          "services.cards.realtime.title": "Real-Time Systems & Dashboards",
+          "services.cards.realtime.text": "WebSocket-powered dashboards that show live data without page refreshes. Built for trading platforms, analytics suites, and operational monitoring.",
+          "services.cards.ai.title": "AI-Powered Features",
+          "services.cards.ai.text": "Integrate machine learning directly into your product — sentiment analysis, image classification, intelligent automation, and OpenClaw Agents for custom AI workflows.",
+          "services.cards.web3.title": "Blockchain & Web3 Interfaces",
+          "services.cards.web3.text": "Explorers, wallet integrations, DEX data pipelines, and DeFi front-ends. We've built for industry leaders and know the stack inside out.",
+          "services.cards.modernization.title": "IT Modernization & Consultancy",
+          "services.cards.modernization.text": "Legacy systems slowing you down? We audit, redesign, and migrate — reducing costs, improving automation, and positioning your infrastructure for the future.",
+          "services.cards.data.title": "Data-Intensive Applications",
+          "services.cards.data.text": "Complex backends, multiple data sources, high-volume pipelines — we make sense of the chaos and deliver interfaces that surface the right information at the right time.",
+          "usecases.label": "Real-World Impact",
+          "usecases.title": "Built for the Problems<br />That Actually Matter.",
+          "usecases.intro": "We've shipped across fintech, agritech, AI, and e-commerce. Here's what that looks like in practice.",
+          "usecases.cards.finance.title": "Trading & Finance Infrastructure",
+          "usecases.cards.finance.text": "We engineered real-time data interfaces for two of the largest names in crypto finance. Zero-latency, always-on systems handling billions in daily transaction volume — built to stay up when it matters most.",
+          "usecases.cards.agri.title": "AgriTech & IoT Monitoring",
+          "usecases.cards.agri.text": "A smart monitoring platform for precision agriculture connecting IoT sensor networks to actionable field insights. Data-intensive, multi-backend architecture serving farmers across three continents.",
+          "usecases.cards.ai.title": "AI Feature Integration at Scale",
+          "usecases.cards.ai.text": "Backend services and clean interfaces that make complex ML models feel effortless to end users. Production-grade AI pipelines with the performance and reliability that consumer products demand.",
+          "usecases.cards.martech.title": "Lead Gen & MarTech Pipelines",
+          "usecases.cards.martech.text": "Robust, high-throughput data systems that handle millions of lead events without breaking a sweat. Scalable pipelines designed from day one for the volume that growth brings.",
+          "usecases.cards.commerce.title": "Digital Commerce & Consumer Platforms",
+          "usecases.cards.commerce.text": "From engaging storefronts to full-stack order management — we build consumer-facing platforms that convert, retain, and scale. Clean UX, solid backends, and the performance that e-commerce demands in a competitive market.",
+          "process.label": "Our Process",
+          "process.title": "From First Call<br />to Live Product.",
+          "process.intro": "A process built on clarity. No black boxes, no status-update theater — just visible progress and honest communication at every step.",
+          "process.steps.discovery.title": "Discovery & Scoping",
+          "process.steps.discovery.text": "We start by understanding your business, not just your requirements. One focused session to define what matters, what doesn't, and what success actually looks like. No bloated discovery phases.",
+          "process.steps.architecture.title": "Architecture & Design",
+          "process.steps.architecture.text": "Before a single line of code, we design the system. Data flows, component structure, API contracts — everything mapped so there are no surprises later. This is where most problems get solved cheaply.",
+          "process.steps.build.title": "Build, Fast",
+          "process.steps.build.text": "Iterative development with visible progress. You see working software every week, not just status updates. Feedback loops are short by design — because late feedback is expensive feedback.",
+          "process.steps.launch.title": "Launch & Handoff",
+          "process.steps.launch.text": "Production deployment, documentation, and a clean handoff. We don't disappear after go-live — we're available for support, iterations, and the next phase when you're ready to grow.",
+          "stack.label": "Technologies We Work With",
+          "credibility.label": "Why Teams Choose Us",
+          "credibility.title": "The Difference Between Code and a System.",
+          "credibility.points.performance.title": "Performance by Default",
+          "credibility.points.performance.text": "We treat performance as a feature. Every project is profiled, optimized, and production-tested before it reaches your users.",
+          "credibility.points.scalability.title": "Scalability From Day One",
+          "credibility.points.scalability.text": "No \"we'll fix it when it breaks.\" We design for 10x your current load from the start — because growth shouldn't require a rebuild.",
+          "credibility.points.patterns.title": "Cross-Industry Pattern Recognition",
+          "credibility.points.patterns.text": "We've shipped across fintech, agritech, AI, and e-commerce. That breadth means we bring hard-won experience to every engagement.",
+          "credibility.points.communication.title": "Direct Communication, No Middlemen",
+          "credibility.points.communication.text": "You talk to the engineers building your product. No ticket systems, no account managers. Fast decisions, clear ownership.",
+          "stats.years": "Years building<br />production systems",
+          "stats.projects": "Projects shipped<br />across 3 continents",
+          "stats.verticals": "Verticals: Fintech,<br />AI, AgriTech, Web3 & more",
+          "stats.remote": "Remote-native.<br />Globally available.",
+          "cta.label": "Let's Work Together",
+          "cta.title": "Ready to Build<br />Something That Lasts?",
+          "cta.intro": "Whether you need an MVP in 6 weeks, a dashboard that handles 100k events per second, or a team to modernize your infrastructure — let's talk.",
+          "cta.button": "Get in Touch",
+          "cta.note": "No commitment. Just a conversation about what you're building.",
+          "footer.services": "Services",
+          "footer.work": "Work",
+          "footer.process": "Process",
+          "footer.contact": "Contact",
+          "footer.copy": "© 2025 Robdll Tech Solutions. All rights reserved."
+        },
+        pt: {
+          "meta.title": "Robdll Tech Solutions — Desenvolvemos o software que seu negocio realmente precisa",
+          "nav.services": "Servicos",
+          "nav.work": "Projetos",
+          "nav.process": "Processo",
+          "nav.cta": "Fale Conosco",
+          "nav.languageLabel": "Idioma",
+          "hero.title": "Desenvolvemos o software<br />que o seu negocio <span class='accent-word'>realmente precisa.</span>",
+          "hero.subtitle": "De dashboards em tempo real a ferramentas com IA e interfaces Web3 — a Robdll Tech Solutions cria sistemas escalaveis, prontos para producao, que crescem junto com sua ambicao.",
+          "hero.primaryCta": "Iniciar Projeto",
+          "hero.secondaryCta": "Ver Projetos",
+          "trust.label": "Confiado por equipes em",
+          "services.label": "O Que Construimos",
+          "services.title": "Engenharia Full-Stack,<br />de ponta a ponta.",
+          "services.intro": "Nao entregamos codigo e vamos embora. Projetamos sistemas — arquiteturas que performam sob pressao, interfaces agradaveis e backends que nao quebram em escala.",
+          "services.cards.web.title": "Desenvolvimento de Aplicacoes Web",
+          "services.cards.web.text": "Aplicacoes web modernas e performaticas com Next.js, React e Node.js. Do MVP ao nivel enterprise — arquitetamos para escalar desde o primeiro dia.",
+          "services.cards.realtime.title": "Sistemas e Dashboards em Tempo Real",
+          "services.cards.realtime.text": "Dashboards com WebSocket que exibem dados ao vivo sem recarregar a pagina. Ideais para plataformas de trading, analytics e monitoramento operacional.",
+          "services.cards.ai.title": "Recursos com Inteligencia Artificial",
+          "services.cards.ai.text": "Integramos machine learning ao seu produto — analise de sentimento, classificacao de imagens, automacao inteligente e agentes personalizados.",
+          "services.cards.web3.title": "Interfaces Blockchain e Web3",
+          "services.cards.web3.text": "Explorers, integracao com carteiras, pipelines de dados para DEX e front-ends DeFi. Ja construimos para lideres do setor e dominamos essa stack.",
+          "services.cards.modernization.title": "Modernizacao de TI e Consultoria",
+          "services.cards.modernization.text": "Sistemas legados atrasando seu time? Auditamos, redesenhamos e migramos — reduzindo custos, melhorando automacao e preparando sua infraestrutura para o futuro.",
+          "services.cards.data.title": "Aplicacoes Intensivas em Dados",
+          "services.cards.data.text": "Backends complexos, multiplas fontes e alto volume — organizamos o caos e entregamos interfaces que mostram a informacao certa na hora certa.",
+          "usecases.label": "Impacto Real",
+          "usecases.title": "Criado para os problemas<br />que realmente importam.",
+          "usecases.intro": "Ja entregamos para fintech, agritech, IA e e-commerce. Veja como isso aparece na pratica.",
+          "usecases.cards.finance.title": "Infraestrutura de Trading e Financas",
+          "usecases.cards.finance.text": "Projetamos interfaces de dados em tempo real para dois dos maiores nomes de criptofinancas. Sistemas always-on e de baixa latencia para alto volume transacional.",
+          "usecases.cards.agri.title": "AgriTech e Monitoramento IoT",
+          "usecases.cards.agri.text": "Plataforma inteligente para agricultura de precisao, conectando sensores IoT a insights de campo. Arquitetura orientada a dados operando em tres continentes.",
+          "usecases.cards.ai.title": "Integracao de IA em Escala",
+          "usecases.cards.ai.text": "Servicos de backend e interfaces limpas para tornar modelos de ML complexos simples para o usuario final. Pipelines de IA confiaveis para producao.",
+          "usecases.cards.martech.title": "Pipelines de Lead Gen e MarTech",
+          "usecases.cards.martech.text": "Sistemas robustos e de alta vazao que processam milhoes de eventos sem perder estabilidade. Escalabilidade planejada desde o dia zero.",
+          "usecases.cards.commerce.title": "Comercio Digital e Plataformas de Consumo",
+          "usecases.cards.commerce.text": "De vitrines online a gestao completa de pedidos — criamos plataformas que convertem, retêm e escalam com UX limpa e backend solido.",
+          "process.label": "Nosso Processo",
+          "process.title": "Da primeira conversa<br />ao produto no ar.",
+          "process.intro": "Um processo baseado em clareza. Sem caixa-preta, sem teatro de status — apenas progresso visivel e comunicacao direta em cada etapa.",
+          "process.steps.discovery.title": "Descoberta e Escopo",
+          "process.steps.discovery.text": "Comecamos entendendo seu negocio, nao apenas requisitos. Uma sessao focada para definir o que importa e o que e sucesso de verdade.",
+          "process.steps.architecture.title": "Arquitetura e Design",
+          "process.steps.architecture.text": "Antes de escrever codigo, desenhamos o sistema: fluxo de dados, estrutura de componentes e contratos de API. Menos surpresas depois.",
+          "process.steps.build.title": "Construcao Rapida",
+          "process.steps.build.text": "Desenvolvimento iterativo com progresso visivel. Voce ve software funcional toda semana, com ciclos curtos de feedback.",
+          "process.steps.launch.title": "Lancamento e Handoff",
+          "process.steps.launch.text": "Deploy em producao, documentacao e transicao limpa. E seguimos disponiveis para suporte, iteracoes e proxima fase.",
+          "stack.label": "Tecnologias com as Quais Trabalhamos",
+          "credibility.label": "Por Que as Equipes Escolhem a Gente",
+          "credibility.title": "A diferenca entre codigo e sistema.",
+          "credibility.points.performance.title": "Performance por Padrao",
+          "credibility.points.performance.text": "Tratamos performance como funcionalidade. Todo projeto e perfilado, otimizado e testado antes de chegar aos usuarios.",
+          "credibility.points.scalability.title": "Escalabilidade desde o Dia Um",
+          "credibility.points.scalability.text": "Nada de \"arrumamos quando quebrar\". Projetamos para 10x da carga atual desde o inicio.",
+          "credibility.points.patterns.title": "Visao Cross-Industry",
+          "credibility.points.patterns.text": "Entregas em fintech, agritech, IA e e-commerce trazem experiencia pratica para cada novo projeto.",
+          "credibility.points.communication.title": "Comunicacao Direta, Sem Intermediarios",
+          "credibility.points.communication.text": "Voce fala com os engenheiros que constroem seu produto. Decisoes mais rapidas e ownership claro.",
+          "stats.years": "Anos criando<br />sistemas em producao",
+          "stats.projects": "Projetos entregues<br />em 3 continentes",
+          "stats.verticals": "Verticais: Fintech,<br />IA, AgriTech, Web3 e mais",
+          "stats.remote": "Nativo remoto.<br />Atendimento global.",
+          "cta.label": "Vamos Trabalhar Juntos",
+          "cta.title": "Pronto para construir<br />algo duradouro?",
+          "cta.intro": "Seja um MVP em 6 semanas, um dashboard para 100k eventos por segundo ou modernizacao de infraestrutura — vamos conversar.",
+          "cta.button": "Fale Conosco",
+          "cta.note": "Sem compromisso. Apenas uma conversa sobre o que voce quer construir.",
+          "footer.services": "Servicos",
+          "footer.work": "Projetos",
+          "footer.process": "Processo",
+          "footer.contact": "Contato",
+          "footer.copy": "© 2025 Robdll Tech Solutions. Todos os direitos reservados."
+        },
+        it: {
+          "meta.title": "Robdll Tech Solutions — Sviluppiamo il software di cui la tua azienda ha davvero bisogno",
+          "nav.services": "Servizi",
+          "nav.work": "Progetti",
+          "nav.process": "Processo",
+          "nav.cta": "Contattaci",
+          "nav.languageLabel": "Lingua",
+          "hero.title": "Sviluppiamo il software<br />di cui la tua azienda <span class='accent-word'>ha davvero bisogno.</span>",
+          "hero.subtitle": "Dalle dashboard in tempo reale agli strumenti AI e alle interfacce Web3: Robdll Tech Solutions realizza sistemi scalabili e pronti per la produzione.",
+          "hero.primaryCta": "Avvia un Progetto",
+          "hero.secondaryCta": "Guarda i Progetti",
+          "trust.label": "Scelti da team di",
+          "services.label": "Cosa Realizziamo",
+          "services.title": "Ingegneria Full-Stack,<br />end-to-end.",
+          "services.intro": "Non consegniamo codice e basta. Progettiamo sistemi: architetture solide, interfacce efficaci e backend che reggono la scala.",
+          "services.cards.web.title": "Sviluppo Applicazioni Web",
+          "services.cards.web.text": "Web app moderne e performanti con Next.js, React e Node.js. Dall'MVP all'enterprise, progettate per scalare fin dal primo giorno.",
+          "services.cards.realtime.title": "Sistemi e Dashboard Real-Time",
+          "services.cards.realtime.text": "Dashboard WebSocket con dati live senza refresh. Ideali per trading, analytics e monitoraggio operativo.",
+          "services.cards.ai.title": "Funzionalita basate su AI",
+          "services.cards.ai.text": "Integriamo ML nel tuo prodotto: sentiment analysis, classificazione immagini, automazioni intelligenti e agenti personalizzati.",
+          "services.cards.web3.title": "Interfacce Blockchain e Web3",
+          "services.cards.web3.text": "Explorer, integrazioni wallet, pipeline dati DEX e front-end DeFi. Abbiamo lavorato con leader di settore.",
+          "services.cards.modernization.title": "Modernizzazione IT e Consulenza",
+          "services.cards.modernization.text": "Sistemi legacy lenti? Audit, redesign e migrazione per ridurre costi e preparare l'infrastruttura alla crescita.",
+          "services.cards.data.title": "Applicazioni Data-Intensive",
+          "services.cards.data.text": "Backend complessi, fonti multiple, grandi volumi: trasformiamo il caos in informazioni utili al momento giusto.",
+          "usecases.label": "Impatto Reale",
+          "usecases.title": "Costruito per i problemi<br />che contano davvero.",
+          "usecases.intro": "Abbiamo consegnato in fintech, agritech, AI ed e-commerce. Ecco cosa significa in pratica.",
+          "usecases.cards.finance.title": "Infrastruttura Trading e Finance",
+          "usecases.cards.finance.text": "Interfacce dati real-time per grandi player crypto-finance. Sistemi always-on a bassa latenza per volumi elevati.",
+          "usecases.cards.agri.title": "AgriTech e Monitoraggio IoT",
+          "usecases.cards.agri.text": "Piattaforma smart per agricoltura di precisione con reti IoT e insight operativi. Architettura data-intensive su piu continenti.",
+          "usecases.cards.ai.title": "Integrazione AI su larga scala",
+          "usecases.cards.ai.text": "Servizi backend e UI pulite che rendono semplici modelli ML complessi. Pipeline AI affidabili in produzione.",
+          "usecases.cards.martech.title": "Pipeline Lead Gen e MarTech",
+          "usecases.cards.martech.text": "Sistemi robusti ad alto throughput per milioni di eventi, progettati per crescere senza colli di bottiglia.",
+          "usecases.cards.commerce.title": "Commercio Digitale e Consumer Platform",
+          "usecases.cards.commerce.text": "Dallo storefront alla gestione ordini: piattaforme che convertono, fidelizzano e scalano con UX e performance solide.",
+          "process.label": "Il Nostro Processo",
+          "process.title": "Dalla prima call<br />al prodotto live.",
+          "process.intro": "Processo basato sulla chiarezza: niente black box, solo avanzamento visibile e comunicazione trasparente.",
+          "process.steps.discovery.title": "Discovery e Scoping",
+          "process.steps.discovery.text": "Partiamo dal business, non solo dai requisiti. Una sessione focalizzata per definire obiettivi e priorita reali.",
+          "process.steps.architecture.title": "Architettura e Design",
+          "process.steps.architecture.text": "Prima del codice, progettiamo sistema, flussi dati e contratti API per evitare sorprese piu avanti.",
+          "process.steps.build.title": "Build Rapida",
+          "process.steps.build.text": "Sviluppo iterativo con software funzionante ogni settimana e feedback rapidi.",
+          "process.steps.launch.title": "Lancio e Handoff",
+          "process.steps.launch.text": "Deploy in produzione, documentazione e passaggio ordinato. Restiamo disponibili per supporto e iterazioni.",
+          "stack.label": "Tecnologie con cui Lavoriamo",
+          "credibility.label": "Perche i Team ci Scelgono",
+          "credibility.title": "La differenza tra codice e sistema.",
+          "credibility.points.performance.title": "Performance by Default",
+          "credibility.points.performance.text": "La performance e una feature. Ogni progetto viene profilato, ottimizzato e validato prima del rilascio.",
+          "credibility.points.scalability.title": "Scalabilita dal Giorno Uno",
+          "credibility.points.scalability.text": "Progettiamo per 10x del carico attuale fin dall'inizio, senza rimandare i problemi.",
+          "credibility.points.patterns.title": "Esperienza Cross-Industry",
+          "credibility.points.patterns.text": "Fintech, agritech, AI ed e-commerce: esperienza pratica trasferita in ogni progetto.",
+          "credibility.points.communication.title": "Comunicazione Diretta",
+          "credibility.points.communication.text": "Parli direttamente con gli ingegneri che costruiscono il prodotto. Decisioni rapide e ownership chiara.",
+          "stats.years": "Anni di esperienza<br />su sistemi in produzione",
+          "stats.projects": "Progetti consegnati<br />in 3 continenti",
+          "stats.verticals": "Settori: Fintech,<br />AI, AgriTech, Web3 e altro",
+          "stats.remote": "Remote-native.<br />Disponibili globalmente.",
+          "cta.label": "Lavoriamo Insieme",
+          "cta.title": "Pronto a costruire<br />qualcosa che duri?",
+          "cta.intro": "Che tu voglia un MVP in 6 settimane, una dashboard da 100k eventi/s o modernizzare l'infrastruttura, parliamone.",
+          "cta.button": "Contattaci",
+          "cta.note": "Nessun impegno. Solo una conversazione su cio che vuoi costruire.",
+          "footer.services": "Servizi",
+          "footer.work": "Progetti",
+          "footer.process": "Processo",
+          "footer.contact": "Contatto",
+          "footer.copy": "© 2025 Robdll Tech Solutions. Tutti i diritti riservati."
+        },
+        es: {
+          "meta.title": "Robdll Tech Solutions — Construimos el software que tu negocio realmente necesita",
+          "nav.services": "Servicios",
+          "nav.work": "Proyectos",
+          "nav.process": "Proceso",
+          "nav.cta": "Contactanos",
+          "nav.languageLabel": "Idioma",
+          "hero.title": "Construimos el software<br />que tu negocio <span class='accent-word'>realmente necesita.</span>",
+          "hero.subtitle": "Desde dashboards en tiempo real hasta herramientas con IA e interfaces Web3 — Robdll Tech Solutions construye sistemas escalables y listos para produccion.",
+          "hero.primaryCta": "Iniciar Proyecto",
+          "hero.secondaryCta": "Ver Nuestro Trabajo",
+          "trust.label": "Con la confianza de equipos en",
+          "services.label": "Que Construimos",
+          "services.title": "Ingenieria Full-Stack,<br />de punta a punta.",
+          "services.intro": "No entregamos codigo y nos vamos. Disenamos sistemas: arquitectura solida, interfaces claras y backends que escalan.",
+          "services.cards.web.title": "Desarrollo de Aplicaciones Web",
+          "services.cards.web.text": "Apps web modernas y de alto rendimiento con Next.js, React y Node.js. Desde MVP hasta nivel enterprise.",
+          "services.cards.realtime.title": "Sistemas y Dashboards en Tiempo Real",
+          "services.cards.realtime.text": "Dashboards con WebSockets que muestran datos en vivo sin recargar. Ideal para trading, analitica y monitoreo.",
+          "services.cards.ai.title": "Funciones Impulsadas por IA",
+          "services.cards.ai.text": "Integramos machine learning en tu producto: analisis de sentimiento, clasificacion de imagenes, automatizacion inteligente y agentes personalizados.",
+          "services.cards.web3.title": "Interfaces Blockchain y Web3",
+          "services.cards.web3.text": "Explorers, integracion de wallets, pipelines de datos DEX y front-ends DeFi. Experiencia real en esta stack.",
+          "services.cards.modernization.title": "Modernizacion IT y Consultoria",
+          "services.cards.modernization.text": "Sistemas legacy frenando tu negocio? Auditamos, redisenamos y migramos para reducir costos y mejorar automatizacion.",
+          "services.cards.data.title": "Aplicaciones Intensivas en Datos",
+          "services.cards.data.text": "Backends complejos, fuentes multiples y alto volumen: convertimos el caos en informacion util en el momento correcto.",
+          "usecases.label": "Impacto Real",
+          "usecases.title": "Construido para los problemas<br />que realmente importan.",
+          "usecases.intro": "Hemos entregado en fintech, agritech, IA y e-commerce. Asi se ve en la practica.",
+          "usecases.cards.finance.title": "Infraestructura de Trading y Finanzas",
+          "usecases.cards.finance.text": "Interfaces de datos en tiempo real para grandes referentes de crypto-finanzas. Sistemas always-on y baja latencia.",
+          "usecases.cards.agri.title": "AgriTech y Monitoreo IoT",
+          "usecases.cards.agri.text": "Plataforma inteligente para agricultura de precision con redes IoT e insights accionables.",
+          "usecases.cards.ai.title": "Integracion de IA a Escala",
+          "usecases.cards.ai.text": "Servicios backend e interfaces limpias para llevar modelos complejos de ML a experiencias simples para usuarios.",
+          "usecases.cards.martech.title": "Pipelines de Lead Gen y MarTech",
+          "usecases.cards.martech.text": "Sistemas robustos y de alto rendimiento para millones de eventos, diseniados para escalar desde el inicio.",
+          "usecases.cards.commerce.title": "Comercio Digital y Plataformas de Consumo",
+          "usecases.cards.commerce.text": "Desde storefronts atractivos hasta gestion completa de pedidos: plataformas que convierten, retienen y escalan.",
+          "process.label": "Nuestro Proceso",
+          "process.title": "De la primera llamada<br />al producto en vivo.",
+          "process.intro": "Un proceso basado en claridad: sin cajas negras, solo progreso visible y comunicacion directa en cada etapa.",
+          "process.steps.discovery.title": "Discovery y Alcance",
+          "process.steps.discovery.text": "Empezamos entendiendo tu negocio, no solo requisitos. Una sesion enfocada para definir prioridades y exito real.",
+          "process.steps.architecture.title": "Arquitectura y Diseno",
+          "process.steps.architecture.text": "Antes de escribir codigo, definimos arquitectura, flujos de datos y contratos API para evitar sorpresas.",
+          "process.steps.build.title": "Construccion Rapida",
+          "process.steps.build.text": "Desarrollo iterativo con software funcional cada semana y ciclos cortos de feedback.",
+          "process.steps.launch.title": "Lanzamiento y Traspaso",
+          "process.steps.launch.text": "Despliegue en produccion, documentacion y handoff limpio. Seguimos disponibles para soporte e iteraciones.",
+          "stack.label": "Tecnologias con las que Trabajamos",
+          "credibility.label": "Por Que los Equipos Nos Eligen",
+          "credibility.title": "La diferencia entre codigo y sistema.",
+          "credibility.points.performance.title": "Rendimiento por Defecto",
+          "credibility.points.performance.text": "Tratamos el rendimiento como una funcionalidad: perfilado, optimizacion y validacion antes de produccion.",
+          "credibility.points.scalability.title": "Escalabilidad desde el Dia Uno",
+          "credibility.points.scalability.text": "Disenamos para 10x de tu carga actual desde el inicio.",
+          "credibility.points.patterns.title": "Experiencia Cross-Industry",
+          "credibility.points.patterns.text": "Fintech, agritech, IA y e-commerce: experiencia transferible en cada nuevo proyecto.",
+          "credibility.points.communication.title": "Comunicacion Directa",
+          "credibility.points.communication.text": "Hablas directo con los ingenieros que construyen tu producto. Decisiones rapidas y ownership claro.",
+          "stats.years": "Anos construyendo<br />sistemas en produccion",
+          "stats.projects": "Proyectos entregados<br />en 3 continentes",
+          "stats.verticals": "Verticales: Fintech,<br />IA, AgriTech, Web3 y mas",
+          "stats.remote": "Remoto por defecto.<br />Disponibilidad global.",
+          "cta.label": "Trabajemos Juntos",
+          "cta.title": "Listo para construir<br />algo duradero?",
+          "cta.intro": "Si necesitas un MVP en 6 semanas, un dashboard de 100k eventos por segundo o modernizar infraestructura, conversemos.",
+          "cta.button": "Contactanos",
+          "cta.note": "Sin compromiso. Solo una conversacion sobre lo que quieres construir.",
+          "footer.services": "Servicios",
+          "footer.work": "Proyectos",
+          "footer.process": "Proceso",
+          "footer.contact": "Contacto",
+          "footer.copy": "© 2025 Robdll Tech Solutions. Todos los derechos reservados."
+        }
+      };
+
+      const supportedLocales: Locale[] = ["en", "pt", "it", "es"];
+      const storageKey = "site_lang";
+      const langSelector = document.querySelector<HTMLSelectElement>("#lang-selector");
+
+      const getInitialLanguage = (): Locale => {
+        const saved = localStorage.getItem(storageKey) as Locale | null;
+        if (saved && supportedLocales.includes(saved)) return saved;
+        const browser = navigator.language.slice(0, 2) as Locale;
+        return supportedLocales.includes(browser) ? browser : "en";
+      };
+
+      const translatePage = (language: Locale): void => {
+        const dict = translations[language] ?? translations.en;
+        document.documentElement.lang = language;
+        document.title = dict["meta.title"] ?? translations.en["meta.title"];
+
+        document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((node) => {
+          const key = node.dataset.i18n;
+          if (!key) return;
+          const value = dict[key] ?? translations.en[key];
+          if (value) node.textContent = value;
+        });
+
+        document.querySelectorAll<HTMLElement>("[data-i18n-html]").forEach((node) => {
+          const key = node.dataset.i18nHtml;
+          if (!key) return;
+          const value = dict[key] ?? translations.en[key];
+          if (value) node.innerHTML = value;
+        });
+
+        if (langSelector) {
+          langSelector.value = language;
+          langSelector.setAttribute("aria-label", dict["nav.languageLabel"] ?? "Language");
+        }
+      };
+
+      const currentLanguage = getInitialLanguage();
+      translatePage(currentLanguage);
+
+      langSelector?.addEventListener("change", (event) => {
+        const target = event.target as HTMLSelectElement;
+        const selected = target.value as Locale;
+        if (!supportedLocales.includes(selected)) return;
+        localStorage.setItem(storageKey, selected);
+        translatePage(selected);
+      });
+
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
