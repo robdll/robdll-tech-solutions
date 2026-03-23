@@ -361,14 +361,15 @@
 
       .services-header {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-        align-items: end;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        align-items: start;
+        max-width: 920px;
+        margin-inline: auto;
         margin-bottom: 4rem;
       }
 
       @media (max-width: 768px) {
-        .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
         nav { padding: 0 1rem; }
         .nav-links { gap: 1rem; }
         .lang-selector { width: 78px; }
@@ -507,14 +508,6 @@
         color: var(--text2);
         line-height: 1.7;
         font-weight: 300;
-      }
-
-      .uc-card-wide {
-        grid-column: span 2;
-      }
-
-      @media (max-width: 768px) {
-        .uc-card-wide { grid-column: span 1; }
       }
 
       #process {
@@ -753,6 +746,13 @@
         color: var(--text);
       }
 
+      .stack-pill.highlight {
+        border-color: rgba(0, 212, 170, 0.45);
+        color: var(--accent);
+        background: rgba(0, 212, 170, 0.08);
+        box-shadow: 0 0 0 1px rgba(0, 212, 170, 0.12) inset;
+      }
+
       #cta {
         padding: 140px 0;
         text-align: center;
@@ -923,7 +923,7 @@
   </head>
   <body>
     <nav>
-      <a href="#" class="nav-logo">Robdll<span>.</span></a>
+      <a href="#" class="nav-logo">Rob<span>.dll</span></a>
       <div class="nav-controls">
         <ul class="nav-links">
           <li><a href="#services" data-i18n="nav.services">Services</a></li>
@@ -1063,10 +1063,15 @@
             <h3 data-i18n="usecases.cards.martech.title">Lead Gen & MarTech Pipelines</h3>
             <p data-i18n="usecases.cards.martech.text">Robust, high-throughput data systems that handle millions of lead events without breaking a sweat. Scalable pipelines designed from day one for the volume that growth brings.</p>
           </div>
-          <div class="uc-card uc-card-wide">
-            <span class="uc-client">Docler · Phillyfood.it</span>
-            <h3 data-i18n="usecases.cards.commerce.title">Digital Commerce & Consumer Platforms</h3>
-            <p data-i18n="usecases.cards.commerce.text">From engaging storefronts to full-stack order management — we build consumer-facing platforms that convert, retain, and scale. Clean UX, solid backends, and the performance that e-commerce demands in a competitive market.</p>
+          <div class="uc-card">
+            <span class="uc-client">Docler</span>
+            <h3 data-i18n="usecases.cards.docler.title">Digital Commerce Infrastructure</h3>
+            <p data-i18n="usecases.cards.docler.text">We built scalable commerce foundations and order workflows designed for high traffic, stable operations, and long-term product growth.</p>
+          </div>
+          <div class="uc-card">
+            <span class="uc-client">Phillyfood.it</span>
+            <h3 data-i18n="usecases.cards.phillyfood.title">Consumer Food Ordering Platform</h3>
+            <p data-i18n="usecases.cards.phillyfood.text">From storefront UX to order management flows, we delivered a fast, conversion-focused experience tailored for everyday consumers.</p>
           </div>
         </div>
       </div>
@@ -1130,7 +1135,7 @@
       <div class="container">
         <p class="stack-label" data-i18n="stack.label">Technologies We Work With</p>
         <div class="stack-pills">
-          <span class="stack-pill">Next.js</span>
+          <span class="stack-pill highlight">Next.js</span>
           <span class="stack-pill">React</span>
           <span class="stack-pill">Node.js</span>
           <span class="stack-pill">TypeScript</span>
@@ -1139,10 +1144,11 @@
           <span class="stack-pill">MongoDB</span>
           <span class="stack-pill">Redis</span>
           <span class="stack-pill">GraphQL</span>
-          <span class="stack-pill">REST APIs</span>
+          <span class="stack-pill highlight">REST APIs</span>
           <span class="stack-pill">Web3 / Ethers.js</span>
           <span class="stack-pill">OpenAI API</span>
-          <span class="stack-pill">AWS</span>
+          <span class="stack-pill highlight">AWS</span>
+          <span class="stack-pill highlight">OpenClaw</span>
           <span class="stack-pill">Docker</span>
           <span class="stack-pill">Vercel</span>
         </div>
@@ -1197,16 +1203,16 @@
 
           <div class="stats-grid">
             <div class="stat-cell">
-              <div class="stat-number">8<span>+</span></div>
+              <div class="stat-number">15<span>+</span></div>
               <div class="stat-label" data-i18n-html="stats.years">Years building<br />production systems</div>
             </div>
             <div class="stat-cell">
               <div class="stat-number">20<span>+</span></div>
-              <div class="stat-label" data-i18n-html="stats.projects">Projects shipped<br />across 3 continents</div>
+              <div class="stat-label" data-i18n-html="stats.projects">Projects shipped<br />across 6 continents</div>
             </div>
             <div class="stat-cell">
               <div class="stat-number">5</div>
-              <div class="stat-label" data-i18n-html="stats.verticals">Verticals: Fintech,<br />AI, AgriTech, Web3 & more</div>
+              <div class="stat-label" data-i18n-html="stats.verticals">Verticals: Fintech,<br />AI, AgriTech, Web3 and SaaS</div>
             </div>
             <div class="stat-cell">
               <div class="stat-number">100<span>%</span></div>
@@ -1243,7 +1249,7 @@
     <footer>
       <div class="container">
         <div class="footer-inner">
-          <span class="footer-logo">Robdll<span>.</span></span>
+          <span class="footer-logo">Rob<span>.dll</span></span>
           <ul class="footer-links">
             <li><a href="#services" data-i18n="footer.services">Services</a></li>
             <li><a href="#usecases" data-i18n="footer.work">Work</a></li>
@@ -1297,8 +1303,10 @@
           "usecases.cards.ai.text": "Backend services and clean interfaces that make complex ML models feel effortless to end users. Production-grade AI pipelines with the performance and reliability that consumer products demand.",
           "usecases.cards.martech.title": "Lead Gen & MarTech Pipelines",
           "usecases.cards.martech.text": "Robust, high-throughput data systems that handle millions of lead events without breaking a sweat. Scalable pipelines designed from day one for the volume that growth brings.",
-          "usecases.cards.commerce.title": "Digital Commerce & Consumer Platforms",
-          "usecases.cards.commerce.text": "From engaging storefronts to full-stack order management — we build consumer-facing platforms that convert, retain, and scale. Clean UX, solid backends, and the performance that e-commerce demands in a competitive market.",
+          "usecases.cards.docler.title": "Digital Commerce Infrastructure",
+          "usecases.cards.docler.text": "We built scalable commerce foundations and order workflows designed for high traffic, stable operations, and long-term product growth.",
+          "usecases.cards.phillyfood.title": "Consumer Food Ordering Platform",
+          "usecases.cards.phillyfood.text": "From storefront UX to order management flows, we delivered a fast, conversion-focused experience tailored for everyday consumers.",
           "process.label": "Our Process",
           "process.title": "From First Call<br />to Live Product.",
           "process.intro": "A process built on clarity. No black boxes, no status-update theater — just visible progress and honest communication at every step.",
@@ -1321,9 +1329,9 @@
           "credibility.points.patterns.text": "We've shipped across fintech, agritech, AI, and e-commerce. That breadth means we bring hard-won experience to every engagement.",
           "credibility.points.communication.title": "Direct Communication, No Middlemen",
           "credibility.points.communication.text": "You talk to the engineers building your product. No ticket systems, no account managers. Fast decisions, clear ownership.",
-          "stats.years": "Years building<br />production systems",
-          "stats.projects": "Projects shipped<br />across 3 continents",
-          "stats.verticals": "Verticals: Fintech,<br />AI, AgriTech, Web3 & more",
+          "stats.years": "15+ Years building<br />production systems",
+          "stats.projects": "20+ Projects shipped<br />across 6 continents",
+          "stats.verticals": "5 Verticals: Fintech,<br />AI, AgriTech, Web3 and SaaS",
           "stats.remote": "Remote-native.<br />Globally available.",
           "cta.label": "Let's Work Together",
           "cta.title": "Ready to Build<br />Something That Lasts?",
@@ -1341,7 +1349,7 @@
           "footer.work": "Work",
           "footer.process": "Process",
           "footer.contact": "Contact",
-          "footer.copy": "© 2025 Robdll Tech Solutions. All rights reserved."
+          "footer.copy": "© {{year}} Robdll Tech Solutions. All rights reserved."
         },
         pt: {
           "meta.title": "Robdll Tech Solutions — Desenvolvemos o software que seu negocio realmente precisa",
@@ -1381,8 +1389,10 @@
           "usecases.cards.ai.text": "Servicos de backend e interfaces limpas para tornar modelos de ML complexos simples para o usuario final. Pipelines de IA confiaveis para producao.",
           "usecases.cards.martech.title": "Pipelines de Lead Gen e MarTech",
           "usecases.cards.martech.text": "Sistemas robustos e de alta vazao que processam milhoes de eventos sem perder estabilidade. Escalabilidade planejada desde o dia zero.",
-          "usecases.cards.commerce.title": "Comercio Digital e Plataformas de Consumo",
-          "usecases.cards.commerce.text": "De vitrines online a gestao completa de pedidos — criamos plataformas que convertem, retêm e escalam com UX limpa e backend solido.",
+          "usecases.cards.docler.title": "Infraestrutura para Comercio Digital",
+          "usecases.cards.docler.text": "Construimos bases de comercio e fluxos de pedidos escalaveis, preparados para alto trafego, operacao estavel e crescimento continuo do produto.",
+          "usecases.cards.phillyfood.title": "Plataforma de Pedidos para Consumo",
+          "usecases.cards.phillyfood.text": "Da experiencia da vitrine aos fluxos de pedido, entregamos uma plataforma rapida e focada em conversao para o publico final.",
           "process.label": "Nosso Processo",
           "process.title": "Da primeira conversa<br />ao produto no ar.",
           "process.intro": "Um processo baseado em clareza. Sem caixa-preta, sem teatro de status — apenas progresso visivel e comunicacao direta em cada etapa.",
@@ -1405,9 +1415,9 @@
           "credibility.points.patterns.text": "Entregas em fintech, agritech, IA e e-commerce trazem experiencia pratica para cada novo projeto.",
           "credibility.points.communication.title": "Comunicacao Direta, Sem Intermediarios",
           "credibility.points.communication.text": "Voce fala com os engenheiros que constroem seu produto. Decisoes mais rapidas e ownership claro.",
-          "stats.years": "Anos criando<br />sistemas em producao",
-          "stats.projects": "Projetos entregues<br />em 3 continentes",
-          "stats.verticals": "Verticais: Fintech,<br />IA, AgriTech, Web3 e mais",
+          "stats.years": "15+ Anos criando<br />sistemas em producao",
+          "stats.projects": "20+ Projetos entregues<br />em 6 continentes",
+          "stats.verticals": "5 Verticais: Fintech,<br />IA, AgriTech, Web3 e SaaS",
           "stats.remote": "Nativo remoto.<br />Atendimento global.",
           "cta.label": "Vamos Trabalhar Juntos",
           "cta.title": "Pronto para construir<br />algo duradouro?",
@@ -1425,7 +1435,7 @@
           "footer.work": "Projetos",
           "footer.process": "Processo",
           "footer.contact": "Contato",
-          "footer.copy": "© 2025 Robdll Tech Solutions. Todos os direitos reservados."
+          "footer.copy": "© {{year}} Robdll Tech Solutions. Todos os direitos reservados."
         },
         it: {
           "meta.title": "Robdll Tech Solutions — Sviluppiamo il software di cui la tua azienda ha davvero bisogno",
@@ -1465,8 +1475,10 @@
           "usecases.cards.ai.text": "Servizi backend e UI pulite che rendono semplici modelli ML complessi. Pipeline AI affidabili in produzione.",
           "usecases.cards.martech.title": "Pipeline Lead Gen e MarTech",
           "usecases.cards.martech.text": "Sistemi robusti ad alto throughput per milioni di eventi, progettati per crescere senza colli di bottiglia.",
-          "usecases.cards.commerce.title": "Commercio Digitale e Consumer Platform",
-          "usecases.cards.commerce.text": "Dallo storefront alla gestione ordini: piattaforme che convertono, fidelizzano e scalano con UX e performance solide.",
+          "usecases.cards.docler.title": "Infrastruttura per il Commercio Digitale",
+          "usecases.cards.docler.text": "Abbiamo realizzato fondamenta commerce scalabili e flussi ordine pensati per alto traffico, stabilita operativa e crescita del prodotto.",
+          "usecases.cards.phillyfood.title": "Piattaforma Consumer per Ordini Food",
+          "usecases.cards.phillyfood.text": "Dalla UX dello storefront ai flussi di gestione ordini, abbiamo consegnato un'esperienza veloce e orientata alla conversione.",
           "process.label": "Il Nostro Processo",
           "process.title": "Dalla prima call<br />al prodotto live.",
           "process.intro": "Processo basato sulla chiarezza: niente black box, solo avanzamento visibile e comunicazione trasparente.",
@@ -1489,9 +1501,9 @@
           "credibility.points.patterns.text": "Fintech, agritech, AI ed e-commerce: esperienza pratica trasferita in ogni progetto.",
           "credibility.points.communication.title": "Comunicazione Diretta",
           "credibility.points.communication.text": "Parli direttamente con gli ingegneri che costruiscono il prodotto. Decisioni rapide e ownership chiara.",
-          "stats.years": "Anni di esperienza<br />su sistemi in produzione",
-          "stats.projects": "Progetti consegnati<br />in 3 continenti",
-          "stats.verticals": "Settori: Fintech,<br />AI, AgriTech, Web3 e altro",
+          "stats.years": "15+ Anni di esperienza<br />su sistemi in produzione",
+          "stats.projects": "20+ Progetti consegnati<br />in 6 continenti",
+          "stats.verticals": "5 Settori: Fintech,<br />AI, AgriTech, Web3 e SaaS",
           "stats.remote": "Remote-native.<br />Disponibili globalmente.",
           "cta.label": "Lavoriamo Insieme",
           "cta.title": "Pronto a costruire<br />qualcosa che duri?",
@@ -1509,7 +1521,7 @@
           "footer.work": "Progetti",
           "footer.process": "Processo",
           "footer.contact": "Contatto",
-          "footer.copy": "© 2025 Robdll Tech Solutions. Tutti i diritti riservati."
+          "footer.copy": "© {{year}} Robdll Tech Solutions. Tutti i diritti riservati."
         },
         es: {
           "meta.title": "Robdll Tech Solutions — Construimos el software que tu negocio realmente necesita",
@@ -1549,8 +1561,10 @@
           "usecases.cards.ai.text": "Servicios backend e interfaces limpias para llevar modelos complejos de ML a experiencias simples para usuarios.",
           "usecases.cards.martech.title": "Pipelines de Lead Gen y MarTech",
           "usecases.cards.martech.text": "Sistemas robustos y de alto rendimiento para millones de eventos, diseniados para escalar desde el inicio.",
-          "usecases.cards.commerce.title": "Comercio Digital y Plataformas de Consumo",
-          "usecases.cards.commerce.text": "Desde storefronts atractivos hasta gestion completa de pedidos: plataformas que convierten, retienen y escalan.",
+          "usecases.cards.docler.title": "Infraestructura de Comercio Digital",
+          "usecases.cards.docler.text": "Construimos bases de comercio y flujos de pedidos escalables para alto trafico, operacion estable y crecimiento sostenible del producto.",
+          "usecases.cards.phillyfood.title": "Plataforma de Pedidos para Consumo",
+          "usecases.cards.phillyfood.text": "Desde la UX del storefront hasta la gestion de pedidos, entregamos una experiencia rapida y enfocada en conversion para usuarios finales.",
           "process.label": "Nuestro Proceso",
           "process.title": "De la primera llamada<br />al producto en vivo.",
           "process.intro": "Un proceso basado en claridad: sin cajas negras, solo progreso visible y comunicacion directa en cada etapa.",
@@ -1573,9 +1587,9 @@
           "credibility.points.patterns.text": "Fintech, agritech, IA y e-commerce: experiencia transferible en cada nuevo proyecto.",
           "credibility.points.communication.title": "Comunicacion Directa",
           "credibility.points.communication.text": "Hablas directo con los ingenieros que construyen tu producto. Decisiones rapidas y ownership claro.",
-          "stats.years": "Anos construyendo<br />sistemas en produccion",
-          "stats.projects": "Proyectos entregados<br />en 3 continentes",
-          "stats.verticals": "Verticales: Fintech,<br />IA, AgriTech, Web3 y mas",
+          "stats.years": "15+ Anos construyendo<br />sistemas en produccion",
+          "stats.projects": "20+ Proyectos entregados<br />en 6 continentes",
+          "stats.verticals": "5 Verticales: Fintech,<br />IA, AgriTech, Web3 y SaaS",
           "stats.remote": "Remoto por defecto.<br />Disponibilidad global.",
           "cta.label": "Trabajemos Juntos",
           "cta.title": "Listo para construir<br />algo duradero?",
@@ -1593,12 +1607,13 @@
           "footer.work": "Proyectos",
           "footer.process": "Proceso",
           "footer.contact": "Contacto",
-          "footer.copy": "© 2025 Robdll Tech Solutions. Todos los derechos reservados."
+          "footer.copy": "© {{year}} Robdll Tech Solutions. Todos los derechos reservados."
         }
       };
 
       const supportedLocales: Locale[] = ["en", "pt", "it", "es"];
       const storageKey = "site_lang";
+      const currentYear = String(new Date().getFullYear());
       const langSelector = document.querySelector<HTMLSelectElement>("#lang-selector");
       const contactForm = document.querySelector<HTMLFormElement>("#contact-form");
       const formStatus = document.querySelector<HTMLElement>("#form-status");
@@ -1613,29 +1628,31 @@
 
       const translatePage = (language: Locale): void => {
         const dict = translations[language] ?? translations.en;
+        const withoutEmDash = (value: string): string => value.replaceAll("—", ",");
+        const withRuntimeValues = (value: string): string => value.replaceAll("{{year}}", currentYear);
         activeLanguage = language;
         document.documentElement.lang = language;
-        document.title = dict["meta.title"] ?? translations.en["meta.title"];
+        document.title = withRuntimeValues(withoutEmDash(dict["meta.title"] ?? translations.en["meta.title"]));
 
         document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((node) => {
           const key = node.dataset.i18n;
           if (!key) return;
           const value = dict[key] ?? translations.en[key];
-          if (value) node.textContent = value;
+          if (value) node.textContent = withRuntimeValues(withoutEmDash(value));
         });
 
         document.querySelectorAll<HTMLElement>("[data-i18n-html]").forEach((node) => {
           const key = node.dataset.i18nHtml;
           if (!key) return;
           const value = dict[key] ?? translations.en[key];
-          if (value) node.innerHTML = value;
+          if (value) node.innerHTML = withRuntimeValues(withoutEmDash(value));
         });
 
         document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-i18n-placeholder]").forEach((node) => {
           const key = node.dataset.i18nPlaceholder;
           if (!key) return;
           const value = dict[key] ?? translations.en[key];
-          if (value) node.placeholder = value;
+          if (value) node.placeholder = withRuntimeValues(withoutEmDash(value));
         });
 
         if (langSelector) {
