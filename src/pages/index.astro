@@ -158,36 +158,6 @@
         position: relative;
       }
 
-      .hero-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 16px;
-        background: var(--accent-glow2);
-        border: 1px solid rgba(0,212,170,0.2);
-        border-radius: 100px;
-        font-size: 13px;
-        color: var(--accent);
-        font-weight: 500;
-        margin-bottom: 2rem;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-      }
-
-      .hero-eyebrow::before {
-        content: '';
-        width: 6px;
-        height: 6px;
-        background: var(--accent);
-        border-radius: 50%;
-        animation: pulse 2s ease-in-out infinite;
-      }
-
-      @keyframes pulse {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.4; transform: scale(0.7); }
-      }
-
       h1 {
         font-family: var(--font-display);
         font-size: clamp(42px, 6vw, 80px);
@@ -848,7 +818,6 @@
       <div class="hero-glow"></div>
       <div class="container">
         <div class="hero-inner">
-          <div class="hero-eyebrow fade-up">Software Development · Systems Architecture</div>
           <h1 class="fade-up delay-1">We Build the Software<br />Your Business <span class="accent-word">Actually Needs.</span></h1>
           <p class="hero-sub fade-up delay-2">From real-time dashboards to AI-powered tools and Web3 interfaces — Robdll Tech Solutions engineers scalable, production-ready systems that grow with your ambition.</p>
           <div class="hero-actions fade-up delay-3">
