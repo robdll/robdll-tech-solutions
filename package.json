@@ -10,7 +10,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^6.0.8"
+    "@astrojs/node": "^10.0.3",
+    "astro": "^6.0.8",
+    "resend": "^6.9.4"
   },
   "devDependencies": {
     "@types/node": "^25.5.0"
