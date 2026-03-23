@@ -15,11 +15,11 @@
         --bg3: #141820;
         --surface: #181D26;
         --surface2: #1E2430;
-        --border: rgba(255,255,255,0.07);
-        --border2: rgba(255,255,255,0.12);
+        --border: rgba(255,255,255,0.14);
+        --border2: rgba(255,255,255,0.22);
         --text: #F0F2F5;
-        --text2: #8B92A0;
-        --text3: #5A6070;
+        --text2: #A8B0BE;
+        --text3: #7F889A;
         --accent: #00D4AA;
         --accent2: #00A882;
         --accent-glow: rgba(0,212,170,0.15);
@@ -99,9 +99,30 @@
         text-decoration: none;
         transition: color 0.2s;
         font-weight: 400;
+        position: relative;
+        padding-bottom: 4px;
       }
 
       .nav-links a:hover { color: var(--text); }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        width: 100%;
+        height: 2px;
+        background: var(--accent);
+        border-radius: 2px;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.22s ease;
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a:focus-visible::after {
+        transform: scaleX(1);
+      }
 
       .nav-controls {
         display: flex;
@@ -191,10 +212,15 @@
       .hero-sub {
         font-size: clamp(16px, 2vw, 19px);
         color: var(--text2);
-        max-width: 620px;
+        max-width: 680px;
         margin: 0 auto 3rem;
         font-weight: 300;
         line-height: 1.65;
+      }
+
+      .hero-sub .brand-emphasis {
+        color: var(--text);
+        font-weight: 700;
       }
 
       .hero-actions {
@@ -286,10 +312,21 @@
         transition: color 0.3s;
         border-right: 1px solid var(--border);
         white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
       }
 
       .trust-logo:last-child { border-right: none; }
       .trust-logo:hover { color: var(--text2); }
+
+      .trust-logo-icon {
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+      }
 
       .section-label {
         font-size: 12px;
@@ -748,8 +785,70 @@
       .cta-note {
         margin-top: 1.25rem;
         font-size: 13px;
-        color: var(--text3);
+        color: var(--text2);
         font-style: italic;
+      }
+
+      .contact-form {
+        margin: 2rem auto 0;
+        max-width: 760px;
+        display: grid;
+        gap: 0.9rem;
+        text-align: left;
+      }
+
+      .contact-grid {
+        display: grid;
+        gap: 0.9rem;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-input,
+      .contact-textarea {
+        width: 100%;
+        border: 1px solid var(--border2);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-family: var(--font-body);
+        font-size: 14px;
+      }
+
+      .contact-input:focus,
+      .contact-textarea:focus {
+        outline: none;
+        border-color: rgba(0, 212, 170, 0.6);
+        box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.15);
+      }
+
+      .contact-textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+
+      .contact-input::placeholder,
+      .contact-textarea::placeholder {
+        color: #9EA7B8;
+      }
+
+      .contact-submit {
+        justify-self: start;
+      }
+
+      .form-status {
+        min-height: 1.4em;
+        font-size: 13px;
+        color: #C3CAD6;
+      }
+
+      .form-status.error { color: #fca5a5; }
+      .form-status.success { color: var(--accent); }
+
+      @media (max-width: 768px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
       }
 
       footer {
@@ -848,7 +947,7 @@
       <div class="container">
         <div class="hero-inner">
           <h1 class="fade-up delay-1" data-i18n-html="hero.title">We Build the Software<br />Your Business <span class="accent-word">Actually Needs.</span></h1>
-          <p class="hero-sub fade-up delay-2" data-i18n="hero.subtitle">From real-time dashboards to AI-powered tools and Web3 interfaces — Robdll Tech Solutions engineers scalable, production-ready systems that grow with your ambition.</p>
+          <p class="hero-sub fade-up delay-2" data-i18n-html="hero.subtitle">From real-time dashboards to AI-powered tools and Web3 interfaces — Robdll Tech Solutions engineers scalable, production-ready systems that grow with your ambition.</p>
           <div class="hero-actions fade-up delay-3">
             <a href="#cta" class="btn-primary">
               <span data-i18n="hero.primaryCta">Start a Project</span>
@@ -867,13 +966,13 @@
       <div class="container">
         <p class="trust-label" data-i18n="trust.label">Trusted by teams at</p>
         <div class="trust-logos">
-          <span class="trust-logo">Tether</span>
-          <span class="trust-logo">Bitfinex</span>
-          <span class="trust-logo">Elaisian</span>
-          <span class="trust-logo">ActiveProspect</span>
-          <span class="trust-logo">Docler</span>
-          <span class="trust-logo">Phillyfood.it</span>
-          <span class="trust-logo">Pollo.ai</span>
+          <span class="trust-logo"><img class="trust-logo-icon" src="https://www.google.com/s2/favicons?sz=64&domain_url=tether.to" alt="" aria-hidden="true" />Tether</span>
+          <span class="trust-logo"><img class="trust-logo-icon" src="https://www.google.com/s2/favicons?sz=64&domain_url=bitfinex.com" alt="" aria-hidden="true" />Bitfinex</span>
+          <span class="trust-logo"><img class="trust-logo-icon" src="https://www.google.com/s2/favicons?sz=64&domain_url=elaisian.com" alt="" aria-hidden="true" />Elaisian</span>
+          <span class="trust-logo"><img class="trust-logo-icon" src="https://www.google.com/s2/favicons?sz=64&domain_url=activeprospect.com" alt="" aria-hidden="true" />ActiveProspect</span>
+          <span class="trust-logo"><img class="trust-logo-icon" src="https://www.google.com/s2/favicons?sz=64&domain_url=doclerholding.com" alt="" aria-hidden="true" />Docler</span>
+          <span class="trust-logo"><img class="trust-logo-icon" src="https://www.google.com/s2/favicons?sz=64&domain_url=phillyfood.it" alt="" aria-hidden="true" />Phillyfood.it</span>
+          <span class="trust-logo"><img class="trust-logo-icon" src="https://www.google.com/s2/favicons?sz=64&domain_url=pollo.ai" alt="" aria-hidden="true" />Pollo.ai</span>
         </div>
       </div>
     </section>
@@ -1124,10 +1223,19 @@
         <p class="section-label" data-i18n="cta.label">Let's Work Together</p>
         <h2 data-i18n-html="cta.title">Ready to Build<br />Something That Lasts?</h2>
         <p class="section-intro" data-i18n="cta.intro">Whether you need an MVP in 6 weeks, a dashboard that handles 100k events per second, or a team to modernize your infrastructure — let's talk.</p>
-        <a href="mailto:hello@robdll.com" class="btn-primary">
-          <span data-i18n="cta.button">Get in Touch</span>
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
-        </a>
+        <form id="contact-form" class="contact-form">
+          <div class="contact-grid">
+            <input class="contact-input" name="name" type="text" required data-i18n-placeholder="form.namePlaceholder" placeholder="Your name" />
+            <input class="contact-input" name="email" type="email" required data-i18n-placeholder="form.emailPlaceholder" placeholder="Your email" />
+          </div>
+          <input class="contact-input" name="company" type="text" data-i18n-placeholder="form.companyPlaceholder" placeholder="Company (optional)" />
+          <textarea class="contact-textarea" name="message" required data-i18n-placeholder="form.messagePlaceholder" placeholder="Tell us what you are building"></textarea>
+          <button type="submit" class="btn-primary contact-submit">
+            <span data-i18n="cta.button">Get in Touch</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+          </button>
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+        </form>
         <p class="cta-note" data-i18n="cta.note">No commitment. Just a conversation about what you're building.</p>
       </div>
     </section>
@@ -1221,6 +1329,13 @@
           "cta.title": "Ready to Build<br />Something That Lasts?",
           "cta.intro": "Whether you need an MVP in 6 weeks, a dashboard that handles 100k events per second, or a team to modernize your infrastructure — let's talk.",
           "cta.button": "Get in Touch",
+          "form.namePlaceholder": "Your name",
+          "form.emailPlaceholder": "Your email",
+          "form.companyPlaceholder": "Company (optional)",
+          "form.messagePlaceholder": "Tell us what you are building",
+          "form.submitting": "Sending...",
+          "form.success": "Thanks! Your message was sent successfully.",
+          "form.error": "Something went wrong. Please try again.",
           "cta.note": "No commitment. Just a conversation about what you're building.",
           "footer.services": "Services",
           "footer.work": "Work",
@@ -1236,7 +1351,7 @@
           "nav.cta": "Fale Conosco",
           "nav.languageLabel": "Idioma",
           "hero.title": "Desenvolvemos o software<br />que o seu negocio <span class='accent-word'>realmente precisa.</span>",
-          "hero.subtitle": "De dashboards em tempo real a ferramentas com IA e interfaces Web3 — a Robdll Tech Solutions cria sistemas escalaveis, prontos para producao, que crescem junto com sua ambicao.",
+          "hero.subtitle": "De dashboards em tempo real a ferramentas com IA e interfaces Web3.<br /><span class='brand-emphasis'>Robdll Tech Solutions</span> cria sistemas escalaveis, prontos para producao, que crescem junto com sua ambicao.",
           "hero.primaryCta": "Iniciar Projeto",
           "hero.secondaryCta": "Ver Projetos",
           "trust.label": "Confiado por equipes em",
@@ -1298,6 +1413,13 @@
           "cta.title": "Pronto para construir<br />algo duradouro?",
           "cta.intro": "Seja um MVP em 6 semanas, um dashboard para 100k eventos por segundo ou modernizacao de infraestrutura — vamos conversar.",
           "cta.button": "Fale Conosco",
+          "form.namePlaceholder": "Seu nome",
+          "form.emailPlaceholder": "Seu email",
+          "form.companyPlaceholder": "Empresa (opcional)",
+          "form.messagePlaceholder": "Conte o que voce esta construindo",
+          "form.submitting": "Enviando...",
+          "form.success": "Obrigado! Sua mensagem foi enviada com sucesso.",
+          "form.error": "Algo deu errado. Tente novamente.",
           "cta.note": "Sem compromisso. Apenas uma conversa sobre o que voce quer construir.",
           "footer.services": "Servicos",
           "footer.work": "Projetos",
@@ -1375,6 +1497,13 @@
           "cta.title": "Pronto a costruire<br />qualcosa che duri?",
           "cta.intro": "Che tu voglia un MVP in 6 settimane, una dashboard da 100k eventi/s o modernizzare l'infrastruttura, parliamone.",
           "cta.button": "Contattaci",
+          "form.namePlaceholder": "Il tuo nome",
+          "form.emailPlaceholder": "La tua email",
+          "form.companyPlaceholder": "Azienda (opzionale)",
+          "form.messagePlaceholder": "Raccontaci cosa stai costruendo",
+          "form.submitting": "Invio in corso...",
+          "form.success": "Grazie! Il tuo messaggio e stato inviato.",
+          "form.error": "Qualcosa e andato storto. Riprova.",
           "cta.note": "Nessun impegno. Solo una conversazione su cio che vuoi costruire.",
           "footer.services": "Servizi",
           "footer.work": "Progetti",
@@ -1452,6 +1581,13 @@
           "cta.title": "Listo para construir<br />algo duradero?",
           "cta.intro": "Si necesitas un MVP en 6 semanas, un dashboard de 100k eventos por segundo o modernizar infraestructura, conversemos.",
           "cta.button": "Contactanos",
+          "form.namePlaceholder": "Tu nombre",
+          "form.emailPlaceholder": "Tu correo",
+          "form.companyPlaceholder": "Empresa (opcional)",
+          "form.messagePlaceholder": "Cuentanos que estas construyendo",
+          "form.submitting": "Enviando...",
+          "form.success": "Gracias! Tu mensaje fue enviado correctamente.",
+          "form.error": "Algo salio mal. Intentalo de nuevo.",
           "cta.note": "Sin compromiso. Solo una conversacion sobre lo que quieres construir.",
           "footer.services": "Servicios",
           "footer.work": "Proyectos",
@@ -1464,6 +1600,9 @@
       const supportedLocales: Locale[] = ["en", "pt", "it", "es"];
       const storageKey = "site_lang";
       const langSelector = document.querySelector<HTMLSelectElement>("#lang-selector");
+      const contactForm = document.querySelector<HTMLFormElement>("#contact-form");
+      const formStatus = document.querySelector<HTMLElement>("#form-status");
+      let activeLanguage: Locale = "en";
 
       const getInitialLanguage = (): Locale => {
         const saved = localStorage.getItem(storageKey) as Locale | null;
@@ -1474,6 +1613,7 @@
 
       const translatePage = (language: Locale): void => {
         const dict = translations[language] ?? translations.en;
+        activeLanguage = language;
         document.documentElement.lang = language;
         document.title = dict["meta.title"] ?? translations.en["meta.title"];
 
@@ -1491,6 +1631,13 @@
           if (value) node.innerHTML = value;
         });
 
+        document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-i18n-placeholder]").forEach((node) => {
+          const key = node.dataset.i18nPlaceholder;
+          if (!key) return;
+          const value = dict[key] ?? translations.en[key];
+          if (value) node.placeholder = value;
+        });
+
         if (langSelector) {
           langSelector.value = language;
           langSelector.setAttribute("aria-label", dict["nav.languageLabel"] ?? "Language");
@@ -1506,6 +1653,53 @@
         if (!supportedLocales.includes(selected)) return;
         localStorage.setItem(storageKey, selected);
         translatePage(selected);
+      });
+
+      contactForm?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const dict = translations[activeLanguage] ?? translations.en;
+        const submitButton = contactForm.querySelector<HTMLButtonElement>("button[type='submit']");
+        const formData = new FormData(contactForm);
+        const payload = {
+          name: String(formData.get("name") ?? "").trim(),
+          email: String(formData.get("email") ?? "").trim(),
+          company: String(formData.get("company") ?? "").trim(),
+          message: String(formData.get("message") ?? "").trim()
+        };
+
+        if (formStatus) {
+          formStatus.className = "form-status";
+          formStatus.textContent = dict["form.submitting"] ?? translations.en["form.submitting"];
+        }
+
+        if (submitButton) submitButton.disabled = true;
+
+        try {
+          const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error("Contact request failed");
+          }
+
+          contactForm.reset();
+          if (formStatus) {
+            formStatus.className = "form-status success";
+            formStatus.textContent = dict["form.success"] ?? translations.en["form.success"];
+          }
+        } catch {
+          if (formStatus) {
+            formStatus.className = "form-status error";
+            formStatus.textContent = dict["form.error"] ?? translations.en["form.error"];
+          }
+        } finally {
+          if (submitButton) submitButton.disabled = false;
+        }
       });
 
       const observer = new IntersectionObserver((entries) => {
